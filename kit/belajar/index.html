@@ -673,7 +673,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-lt]');if
 
 
 // Alamat server kit (Cloudflare Worker), diisi setelah Worker dipasang. Contoh: 'https://kit-remote.namaakun.workers.dev'
-const SERVER='';
+const SERVER='https://kit-remote.garanyatiga.workers.dev';
 const DEMO=false;
 let dev=st('rp-kit-dev');if(!dev){dev=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());sv('rp-kit-dev',dev)}
 async function api(path,body){const r=await fetch(SERVER+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.pesan||'Server sedang bermasalah. Coba lagi sebentar.');return j}
