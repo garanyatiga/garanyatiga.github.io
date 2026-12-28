@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /kit/masuk/
+Disallow: /kit/belajar/
+Disallow: /kit/admin/
+Sitemap: https://garanyatiga.id/sitemap.xml

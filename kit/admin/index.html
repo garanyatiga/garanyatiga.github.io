@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Kit Pemula</title><meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:light dark;font:15px/1.5 system-ui,sans-serif}
+body{margin:0;background:light-dark(#f6f6f8,#121216);color:light-dark(#17171c,#ececef)}
+.w{max-width:1000px;margin:0 auto;padding:24px 16px}
+h1{font-size:24px;margin:0 0 4px}p{margin:0 0 12px;color:light-dark(#4a4a55,#b0b0ba)}
+.box{background:light-dark(#fff,#18181d);border:1px solid light-dark(#e4e4ea,#2c2c36);border-radius:14px;padding:16px;margin-bottom:16px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600}
+input{height:38px;border:1px solid light-dark(#d4d4dc,#3a3a44);border-radius:8px;padding:0 10px;font:inherit;background:transparent;color:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
+button{height:38px;border:1px solid light-dark(#d4d4dc,#3a3a44);border-radius:8px;padding:0 12px;font:inherit;font-weight:600;background:light-dark(#fff,#1d1d23);color:inherit;cursor:pointer}
+button.p{background:#5436c4;border-color:#5436c4;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid light-dark(#e4e4ea,#2c2c36);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:light-dark(#6b6b76,#8c8c97)}
+code{font:600 14px ui-monospace,monospace}.off{opacity:.5}.msg{min-height:22px;font-weight:600}
+.new{background:light-dark(#ece8fb,rgb(84 54 196/.2));border-radius:10px;padding:12px;margin-top:12px;white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace}
+td button{height:30px;font-size:13px;margin:0 4px 4px 0}
+</style></head><body><div class="w">
+<h1>Admin Kit Pemula</h1><p>Buat akun untuk tiap pembeli, kirim kode aktivasinya, dan atur aksesnya. Password pembeli dibuat sendiri oleh pembeli dan tidak bisa dilihat di sini.</p>
+<div class="box"><div class="row"><label>Alamat server<input id="sv" placeholder="https://kit-remote.namaakun.workers.dev"></label><label>Kata sandi admin<input id="ak" type="password" autocomplete="current-password"></label><button class="p" id="load">Masuk</button></div><p class="msg" id="m"></p></div>
+<div class="box" id="mk" hidden><b>Tambah pembeli</b><div class="row" style="margin-top:8px"><label>Email pembeli<input id="ne" type="email" placeholder="email yang dipakai saat order"></label><label>Nama<input id="nn" placeholder="mis. Dina"></label><label>Catatan<input id="nc" placeholder="mis. no. order lynk.id"></label><label style="display:flex;align-items:center;gap:8px;height:38px"><input id="nb" type="checkbox" style="height:auto"> Termasuk 20 pertama (dapat template CV)</label><button class="p" id="mkb">Buat akun</button></div><div id="nw"></div></div>
+<div class="box" id="ls" hidden><b>Pembeli</b> <span id="sum"></span><div style="overflow-x:auto"><table><thead><tr><th>Pembeli</th><th>Status</th><th>Perangkat</th><th>Terakhir buka</th><th>Aksi</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</div><script>
+const $=s=>document.querySelector(s);const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KIT_URL='https://garanyatiga.id/kit/masuk/';
+$('#sv').value=localStorage.getItem('kit-admin-sv')||'';
+async function api(path,body){const r=await fetch($('#sv').value.replace(/\/+$/,'')+path,{method:body?'POST':'GET',headers:{'authorization':'Bearer '+$('#ak').value,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.pesan||('Gagal ('+r.status+')'));return j}
+const pesan=(e,k,n,baru)=>baru?`Halo${n?' '+n:''}, ini kode aktivasi baru untuk Kit Pemula Kerja Remote 2027.\n\n1. Buka ${KIT_URL}\n2. Pilih "Aktifkan akun"\n3. Email: ${e}\n4. Kode aktivasi: ${k}\n5. Buat password baru\n\nPassword lamamu sudah tidak berlaku.`:`Halo${n?' '+n:''}, terima kasih sudah beli Kit Pemula Kerja Remote 2027 🙏\n\nCara masuk pertama kali:\n1. Buka ${KIT_URL}\n2. Pilih "Aktifkan akun"\n3. Email: ${e}\n4. Kode aktivasi: ${k}\n5. Buat password-mu sendiri\n\nSetelah itu, masuk cukup pakai email dan password. Akun bisa dipakai di HP dan laptopmu sendiri (maks. 3 perangkat). Tolong jangan dibagikan ya.`;
+const show=(t)=>{$('#nw').innerHTML=`<div class="new">${E(t)}</div><button id="cpn" style="margin-top:8px">Salin pesan</button>`;$('#cpn').onclick=async()=>{await navigator.clipboard.writeText(t);$('#cpn').textContent='Tersalin'}};
+async function load(){$('#m').textContent='Memuat…';try{const j=await api('/admin/daftar');localStorage.setItem('kit-admin-sv',$('#sv').value);$('#mk').hidden=$('#ls').hidden=false;$('#m').textContent='';
+ const nb=j.akun.filter(a=>a.bonus).length;$('#sum').textContent=`(${j.akun.length} akun, ${j.akun.filter(a=>a.aktivasi).length} sudah aktivasi, bonus template ${nb} dari 20${nb>=20?', kuota habis':''})`;
+ $('#tb').innerHTML=j.akun.map(a=>`<tr class="${a.aktif?'':'off'}"><td><b>${E(a.nama)}</b>${a.bonus?' <small style="color:#5436c4;font-weight:700">BONUS 20</small>':''}<br>${E(a.email)}<br><small>${E(a.catatan)}</small></td><td>${!a.aktif?'Dinonaktifkan':a.aktivasi?'Aktif':'Menunggu aktivasi<br><code>'+E(a.kode)+'</code>'}</td><td>${a.perangkat}</td><td>${E((a.terakhir||'-').replace('T',' ').slice(0,16))}</td><td>${a.kode?`<button data-c="${E(a.email)}" data-k="${E(a.kode)}" data-n="${E(a.nama)}">Salin pesan</button>`:''}<button data-kb="${E(a.email)}" data-n="${E(a.nama)}">Kode baru</button><button data-b="${E(a.email)}" data-v="${a.bonus?0:1}">${a.bonus?'Cabut bonus':'Beri bonus'}</button><button data-a="${E(a.email)}" data-v="${a.aktif?0:1}">${a.aktif?'Nonaktifkan':'Aktifkan'}</button><button data-r="${E(a.email)}">Reset perangkat</button></td></tr>`).join('')}catch(e){$('#m').textContent=e.message}}
+$('#load').onclick=load;
+$('#mkb').onclick=async()=>{try{const n=$('#nn').value;const j=await api('/admin/buat',{email:$('#ne').value,nama:n,catatan:$('#nc').value,bonus:$('#nb').checked});show(pesan(j.email,j.kode,n));$('#ne').value=$('#nn').value=$('#nc').value='';$('#nb').checked=false;load()}catch(e){$('#m').textContent=e.message}};
+document.addEventListener('click',async ev=>{const b=ev.target;try{
+ if(b.dataset.c){await navigator.clipboard.writeText(pesan(b.dataset.c,b.dataset.k,b.dataset.n));b.textContent='Tersalin';setTimeout(()=>b.textContent='Salin pesan',1500)}
+ if(b.dataset.kb){if(!confirm('Buat kode aktivasi baru? Password lama pembeli tidak berlaku lagi dan dia harus aktivasi ulang.'))return;const j=await api('/admin/kode-baru',{email:b.dataset.kb});show(pesan(j.email,j.kode,b.dataset.n,true));load()}
+ if(b.dataset.b){await api('/admin/bonus',{email:b.dataset.b,bonus:b.dataset.v==='1'});load()}
+ if(b.dataset.a){await api('/admin/aktif',{email:b.dataset.a,aktif:b.dataset.v==='1'});load()}
+ if(b.dataset.r){if(!confirm('Hapus semua perangkat yang tercatat untuk akun ini? Pembeli harus masuk lagi.'))return;await api('/admin/reset',{email:b.dataset.r});load()}}catch(e){$('#m').textContent=e.message}});
+</script></body></html>
