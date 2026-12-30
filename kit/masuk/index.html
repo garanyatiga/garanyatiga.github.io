@@ -238,6 +238,30 @@ footer a{color:var(--sub)}
 @media(max-width:600px){.stop{grid-template-columns:30px minmax(0,1fr);gap:10px;padding-bottom:20px}.dot{width:30px;height:30px;font-size:15px}.stop.full .dot::after{font-size:14px}.stop::before{left:14px;top:30px}.sc{padding:14px 12px}.sc h4{font-size:18px}.sc .ls label{padding:10px 12px;gap:10px;font-size:14px;line-height:21px}.seg small{display:none}.sh{grid-template-columns:minmax(0,1fr);gap:10px}.sn{justify-self:start}.ov{padding:14px}.qe{font-size:17px}}
 @media print{.ov,.jump,.qa,.cv-act,.speed{display:none!important}}
 
+
+/* unslop: label kecil tanpa huruf kapital semua, tab jalur, blok panjang dilipat */
+.sk,.lbl,.qn,.speed>span,.bf-k,.mc-k,.li-card .hd b,.week b,.tbl th,.ov-t{text-transform:none;letter-spacing:0;font-family:inherit;font-size:13px;line-height:18px}
+.sk{font-weight:600;color:var(--acc)}.sk .d{font-weight:500;color:var(--mute);margin-left:6px}
+.lbl,.qn,.speed>span,.li-card .hd b{font-weight:600;color:var(--mute)}
+.week b{font-weight:600;color:var(--acc)}
+.mc-k{font-weight:600}
+.mainc .mc-k{text-transform:none;letter-spacing:0;font-family:inherit;font-size:13px;font-weight:600}
+.jt .sn{display:none}
+.jt .sh{grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.jt .jump{position:sticky;top:55px;z-index:5;margin:0 -4px;padding:8px 4px;background:var(--slate);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:12px}
+.jt .jump a{flex:none;background:transparent;border-color:transparent;color:var(--sub)}
+.jt .jump a[aria-current=true]{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.06)}
+.clip{max-height:144px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.clip.open{max-height:none;-webkit-mask-image:none;mask-image:none}
+.more{display:inline-flex;align-items:center;height:32px;margin:6px 12px 10px;padding:0 4px;border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.ex .more{margin:0}
+.more:hover{text-decoration:underline;text-underline-offset:3px}
+details.lanjut{margin-top:4px}
+details.lanjut summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:15px;list-style:none;padding:4px 0}
+details.lanjut summary::-webkit-details-marker{display:none}
+details.lanjut[open] summary{margin-bottom:12px}
+.bonus details.lanjut summary{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.tpl li{flex-direction:column;align-items:stretch}.tpl li>div{width:100%;margin:0;text-align:left}.tpl li a{align-self:flex-start}}
 [hidden]{display:none!important}
 .kb{display:inline-flex;align-items:center;height:24px;padding:0 10px;margin-left:10px;border-radius:12px;background:#5436c4;color:#fff;font:600 12px/1 Manrope,system-ui,sans-serif;vertical-align:middle}
 .who{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--sub)}
@@ -527,9 +551,9 @@ function vMulai(){const u=K.umum,s=u.sambutan,m=MAIN(),mp=K.profesi.find(x=>x.id
  const hero=`<div class="vh"><div class="own"><span class="priv">${ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')}Akses pribadi</span></div><h1>Halo, <span class="hl-u">${E(NAMA||'kamu')}</span></h1><p>${m?'Ini kit pribadimu. Lanjutkan jalurmu, progresnya tersimpan di akunmu dan sama di semua perangkat.':'Sebelum mulai, jawab 6 pertanyaan singkat dulu, biar kit ini disusun sesuai kamu.'}</p></div>`;
  const kuis=`<section class="${m?'sec2':''}" id="s-kuis"><h2 style="font:600 24px/1.25 var(--serif);margin:0 0 8px">${m?'Ulangi kuis':'Profesi mana yang cocok buat kamu?'}</h2><p style="color:var(--sub);margin:0 0 16px">${m?'Hasil baru bisa kamu jadikan jalur utama, progres jalur lama tetap tersimpan.':'Ini cuma titik mulai. Kamu tetap bisa ganti jalur kapan saja.'}</p>${quizHTML()}${m?'':`<p style="margin:20px 0 0;color:var(--sub)">Udah yakin? Pilih langsung: ${K.profesi.map(x=>`<button type="button" class="lk-b" data-main="${x.id}">${E(x.nama)}</button>`).join(' ')}</p>`}</section>`;
  const mainCard=mp?`<div class="mainc"><div class="mc-l">${ICON[mp.id].replace('class="av"','class="av big"')}<div><p class="mc-k">Jalur utamamu</p><h2>${E(mp.nama)}</h2><p>${E(mp.hook)}</p></div></div><div class="mc-r"><div class="ring" style="--p:${pctOf(mp)}"><span class="rp">${pctOf(mp)}%</span></div><a class="go2" href="#jalur/${mp.id}">Lanjutkan jalurku</a><a class="go3" href="#lowongan/${mp.id}">Lowongan ${E(mp.nama)}</a></div></div>`:'';
- const rest=`<div class="hello ${m?'sec2':''}"><div class="card"><h2>${E(s.judul)}</h2>${s.isi.map(p=>`<p>${E(p)}</p>`).join('')}</div>
+ const rest=`<div class="hello ${m?'sec2':''}"><div class="card"><h2>${E(s.judul)}</h2>${s.isi.slice(0,2).map(p=>`<p>${E(p)}</p>`).join('')}${s.isi.length>2?`<details class="lanjut"><summary>Baca selengkapnya</summary>${s.isi.slice(2).map(p=>`<p>${E(p)}</p>`).join('')}</details>`:''}</div>
  <div class="card"><h2>Cara pakai kit ini</h2><ol class="steps">${u.cara.map(c=>`<li><span>${E(c)}</span></li>`).join('')}</ol></div></div>
- ${BONUS?`<section class="sec2"><div class="bonus"><span class="bt">Bonus 20 pembeli pertama</span><h2>${E(u.bonus.judul)}</h2><p>${E(u.bonus.isi)}</p><ul class="tpl">${u.bonus.template.map(t=>`<li${m&&t[2].includes(m)&&t[2].length<5?' class="fit1"':''}><div><b>${E(t[0])}</b><span>Cocok untuk ${E(t[1])}</span>${m&&t[2].includes(m)&&t[2].length<5?'<i>Pas untuk jalurmu</i>':''}</div>${t[3]?`<a href="${E(t[3])}" target="_blank" rel="noopener">Buka di Canva${EXT}</a>`:'<span class="soon">Link menyusul</span>'}</li>`).join('')}</ul><ol class="steps">${u.bonus.cara.map(c=>`<li><span>${E(c)}</span></li>`).join('')}</ol></div></section>`:''}
+ ${BONUS?`<section class="sec2"><div class="bonus"><span class="bt">Bonus 20 pembeli pertama</span><h2>${E(u.bonus.judul)}</h2><p>${E(u.bonus.isi)}</p><ul class="tpl">${u.bonus.template.map(t=>`<li${m&&t[2].includes(m)&&t[2].length<5?' class="fit1"':''}><div><b>${E(t[0])}</b><span>Cocok untuk ${E(t[1])}</span>${m&&t[2].includes(m)&&t[2].length<5?'<i>Pas untuk jalurmu</i>':''}</div>${t[3]?`<a href="${E(t[3])}" target="_blank" rel="noopener">Buka di Canva${EXT}</a>`:'<span class="soon">Link menyusul</span>'}</li>`).join('')}</ul><details class="lanjut"><summary>Cara pakai template</summary><ol class="steps">${u.bonus.cara.map(c=>`<li><span>${E(c)}</span></li>`).join('')}</ol></details></div></section>`:''}
  <section class="sec2"><h2>Alat khusus buat kamu</h2><div class="grid2"><a class="card tool" href="#cocok"><b>Cocokkan CV dengan lowongan</b><span>Tempel CV dan iklan lowongan, AI kasih skor kecocokan dan bagian yang perlu disesuaikan. Khusus pembeli kit.</span></a>${u.alat.map(a=>`<a class="card tool" href="${E(a[1])}" target="_blank" rel="noopener"><b>${E(a[0])}${EXT}</b><span>${E(a[2])}</span></a>`).join('')}</div></section>`;
  return m?hero+mainCard+rest+`<details class="rq sec2"><summary>Ulangi kuis atau ganti jalur utama</summary>${kuis}<p style="margin:16px 0 0;color:var(--sub)">Atau pilih langsung: ${K.profesi.map(x=>`<button type="button" class="lk-b" data-main="${x.id}">${E(x.nama)}</button>`).join(' ')}</p></details>`:hero+kuis+`<div class="sec2">${rest}</div>`}
 function quizScore(){const u=K.umum,sc={};let n=0;$$('.qq').forEach(q=>{const b=q.querySelector('[aria-pressed=true]');if(!b)return;n++;const o=u.kuis[+q.dataset.q][1][+b.dataset.o][1];for(const k in o)sc[k]=(sc[k]||0)+o[k]});
@@ -539,7 +563,7 @@ function quizScore(){const u=K.umum,sc={};let n=0;$$('.qq').forEach(q=>{const b=
 function stageHTML(p,si,t){const key=p.id+'-'+si;
  const tugas=t.tugas.map((x,i)=>{let h=E(x);if(t.latihan&&i===0)h=h.replace('proyek latihan','<a href="https://garanyatiga.id/remotepertama/latihan/#'+p.id+'" target="_blank" rel="noopener">proyek latihan</a>');return `<li><label><input type="checkbox" data-k="${key}" data-i="${i}" ${PROG[key]&&PROG[key][i]?'checked':''}><span>${h}</span></label></li>`}).join('');
  const full=t.tugas.every((x,i)=>PROG[key]&&PROG[key][i]);
- return `<li class="stop${full?' full':''}"><div class="dot" aria-hidden="true">${si+1}</div><div class="sc"><p class="sk"><span class="d">${SPEED==='f'?t.f:t.s}</span> · ${E(t.nama)}</p><h4>${E(t.judul)}</h4><ol class="ls">${tugas}</ol>
+ return `<li class="stop${full?' full':''}"><div class="dot" aria-hidden="true">${si+1}</div><div class="sc"><p class="sk">${E(t.nama)}<span class="d">${E((SPEED==='f'?t.f:t.s).toLowerCase())}</span></p><h4>${E(t.judul)}</h4><ol class="ls">${tugas}</ol>
  ${t.bahan.length?`<p class="lbl sm">Bahan gratis</p><ul class="res">${t.bahan.map(b=>`<li><a href="${E(b.url)}" target="_blank" rel="noopener">${E(b.judul)}${EXT.replace('class="i"','class="i ex"')}</a><span>${E(b.ket)}</span></li>`).join('')}</ul>`:''}
  <p class="ready">${ic('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>')}<span><b>${si<3?'Tanda siap lanjut':'Ingat'}:</b> ${E(t.siap)}</span></p></div></li>`}
 function cvHTML(p){const c=p.cv,pins={};p.catatan_cv.forEach((n,i)=>pins[n[0]]=i+1);
@@ -637,7 +661,8 @@ function progRing(){const art=$('#app');const box=$$('.ls input',art);if(!box.le
 function route(){const h=location.hash.slice(1)||'mulai',[v,a,b]=h.split('/');const view=['mulai','lowongan','jalur','cocok','interview','melamar','palsu','tracker','diterima','tambahan'].includes(v)?v:'mulai';
  if(route.last!==view)OTH=false;route.last=view;CP={};cpn=0;$$('.nav a').forEach(x=>x.setAttribute('aria-current',x.dataset.v===view));
  $('#app').innerHTML={mulai:vMulai,lowongan:()=>vLowongan(a),jalur:()=>vJalur(a),cocok:vCocok,interview:vInterview,melamar:vMelamar,palsu:vPalsu,tracker:vTracker,diterima:vDiterima,tambahan:vTambahan}[view]();if(view==='lowongan'&&MAIN())loadJobs(a);if(view==='cocok')cekSisa();if(view==='mulai'&&a==='kuis'){const k=document.getElementById('s-kuis');if(k){const d=k.closest('details');if(d)d.open=true;setTimeout(()=>k.scrollIntoView({behavior:'smooth'}),0)}}
- if(view==='jalur'){progRing();if(b){const t=document.getElementById('s-'+b);if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),0)}else scrollTo(0,0)}else scrollTo(0,0)}
+ if(view==='jalur'){progRing();const sec=['peta','ai','contoh','cv','iv'].includes(b)?b:'peta';const app=$('#app');app.classList.add('jt');$$('#app section[id^="s-"]').forEach(x=>x.hidden=x.id!=='s-'+sec);$$('.jump a').forEach(x=>x.setAttribute('aria-current',x.getAttribute('href').endsWith('/'+sec)));if(b){const j=$('.jump');if(j)setTimeout(()=>{const y=j.getBoundingClientRect().top+scrollY-64;if(scrollY>y)scrollTo(0,y)},0)}else scrollTo(0,0)}else{$('#app').classList.remove('jt');scrollTo(0,0)}lipat()}
+function lipat(){$$('#app .pt pre, #app .ex .en').forEach(el=>{if(el.dataset.lp||el.scrollHeight<=200)return;el.dataset.lp=1;el.classList.add('clip');const b=document.createElement('button');b.type='button';b.className='more';b.textContent='Lihat semua';b.onclick=()=>{const o=el.classList.toggle('open');b.textContent=o?'Tutup':'Lihat semua'};el.after(b)})}
 
 function flash(b,t){const s=b.querySelector('span')||b,o=s.textContent;b.classList.add('ok');s.textContent=t;setTimeout(()=>{s.textContent=o;b.classList.remove('ok')},1600)}
 const timers=new Map();
