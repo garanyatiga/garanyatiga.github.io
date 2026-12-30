@@ -354,25 +354,27 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px;line-height:1.5}
 // 'waitlist' : form waitlist di halaman ini (isi WAITLIST), atau tombol ke LINK_WAITLIST
 // 'preorder' : tombol ke LINK_BELI
 // 'buka'     : tombol ke LINK_BELI
-const STATUS='segera';
+// 'auto' : ikut tanggal WIB. Sebelum 6 Jan 'segera', 6-18 Jan 'waitlist', mulai 19 Jan 'preorder' (kalau LINK_BELI sudah diisi).
+const LINK_BELI='';
+const STATUS=(()=>{const s='auto';if(s!=='auto')return s;const h=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);if(h<'2027-01-06')return 'segera';if(h<'2027-01-19'||!LINK_BELI)return 'waitlist';return 'preorder'})();
 // Google Form waitlist: alamat formResponse dan nomor entry tiap pertanyaan.
 const WAITLIST={url:'https://docs.google.com/forms/d/e/1FAIpQLSexwvK0FIVQiWEENgOQUorNgG6eGnLMty1ZHLEm8xEBN0BsPA/formResponse',nama:'entry.2093098843',kontak:'entry.106145499',profesi:'entry.11158175'};
 const LINK_WAITLIST='';
-const LINK_BELI='';
 const DEMO=false;
 const WK='rp-kit-waitlist';
 const FORM=STATUS==='waitlist'&&(WAITLIST.url||DEMO);
-const T={segera:['Waitlist dibuka 6 Januari','Ikuti @garanyatiga di Threads biar ga ketinggalan.',''],
- waitlist:['Daftar waitlist gratis','Gratis. Kamu dikabari duluan waktu pre-order dibuka.',FORM?'#beli':LINK_WAITLIST],
+const T={segera:['Waitlist dibuka 6 Januari','Pre-order mulai 19 Januari. Ikuti @garanyatiga di Threads biar ga ketinggalan.',''],
+ waitlist:['Daftar waitlist gratis','Gratis. Kamu dikabari duluan waktu pre-order dibuka 19 Januari.',FORM?'#beli':LINK_WAITLIST],
  preorder:['Ambil harga pre-order','Bayar lewat lynk.id, kode aktivasi dikirim setelah pembayaran dikonfirmasi.',LINK_BELI],
  buka:['Beli kit','Bayar lewat lynk.id, kode aktivasi dikirim setelah pembayaran dikonfirmasi.',LINK_BELI]}[STATUS];
 const btn=()=>T[2]?`<a class="cta" href="${T[2]}"${T[2][0]==='#'?'':' target="_blank" rel="noopener"'}>${T[0]}</a>`:`<span class="cta" aria-disabled="true">${T[0]}</span>`;
 const done=()=>{try{return localStorage.getItem(WK)}catch(e){return null}};
 const PROFS=["Customer service", "Admin & VA", "Desain", "Penerjemah", "Proyek AI"];
-const FH={segera:['Waitlist dibuka 6 Januari.','Rp49.000 selama pre-order, nanti Rp79.000. Ikuti @garanyatiga di Threads biar dapat kabarnya.'],
- waitlist:['Daftar sekarang, kabarnya duluan ke kamu.','Harga pre-order Rp49.000, nanti Rp79.000. Bonus template CV Canva cuma untuk 20 pembeli pertama.']}[STATUS];
+const FH={segera:['Waitlist dibuka 6 Januari.','Pre-order mulai 19 Januari, Rp49.000, nanti Rp79.000. Ikuti @garanyatiga di Threads biar dapat kabarnya.'],
+ waitlist:['Pre-order dibuka 19 Januari.','Daftar sekarang, kabarnya duluan ke kamu. Harga pre-order Rp49.000, nanti Rp79.000. Bonus template CV Canva cuma untuk 20 pembeli pertama.'],
+ preorder:['Pre-order sudah dibuka.','Rp49.000 selama pre-order, nanti Rp79.000. Bonus template CV Canva untuk 20 pembeli pertama.']}[STATUS];
 if(FH){document.getElementById('fh').textContent=FH[0];document.getElementById('fp').textContent=FH[1]}
-const formHTML=()=>done()?`<div class="wl-ok" role="status"><b>Kamu udah terdaftar.</b>Nanti dikabari duluan waktu pre-order dibuka. Bonus template CV Canva cuma untuk 20 pembeli pertama, jadi siap-siap ya.</div>`:
+const formHTML=()=>done()?`<div class="wl-ok" role="status"><b>Kamu udah terdaftar.</b>Nanti dikabari duluan waktu pre-order dibuka 19 Januari. Bonus template CV Canva cuma untuk 20 pembeli pertama, jadi siap-siap ya.</div>`:
  `<form class="wl" id="wl" novalidate><label><span>Nama panggilan</span><input name="nama" autocomplete="given-name" required></label>
  <label><span>Email atau nomor WhatsApp</span><input name="kontak" autocomplete="email" required placeholder="email@kamu.com atau 08…"></label>
  <label><span>Profesi yang paling kamu minati</span><select name="profesi">${PROFS.map(p=>`<option>${p}</option>`).join('')}<option>Belum tahu</option></select></label>
