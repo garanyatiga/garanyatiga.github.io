@@ -3,3 +3,4 @@ Disallow: /kit/masuk/
 Disallow: /kit/belajar/
 Disallow: /kit/admin/
 Sitemap: https://garanyatiga.id/sitemap.xml
+Sitemap: https://garanyatiga.id/remotepertama/sitemap.xml
